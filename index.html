@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Баку: наш гайд</title>
+<meta name="theme-color" content="#0B5563">
+<meta name="description" content="Наши любимые места в Баку, два пеших маршрута с картами, где жить, что есть и куда съездить за город">
+<meta property="og:title" content="Баку: гайд от друзей">
+<meta property="og:description" content="Наши любимые места, два пеших маршрута с картами, еда, отели и поездки за город">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{
+    --sea:#0B5563; --sea2:#13838F; --sky:#E4F2F3; --pom:#D6453D; --pom-l:#FDE8E6;
+    --saf:#F4B23E; --saf-l:#FFF3DA; --ink:#1C2430; --mute:#64707D; --line:#E3E8EC; --bg:#F4F7F8;
+    --head:"Unbounded", "Segoe UI", sans-serif; --body:"Manrope", "Segoe UI", Arial, sans-serif;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:var(--sea2);font-weight:600;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sea)}
+  header.hero .ph{position:absolute;inset:0;border:none;border-radius:0}
+  header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,85,99,.05) 20%,rgba(8,45,55,.92) 100%)}
+  header.hero .wrap{position:relative;z-index:2;padding-bottom:26px;width:100%}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--saf)}
+  .hero h1{font:700 64px/1 var(--head);margin:10px 0 10px;letter-spacing:-.01em}
+  .hero .sub{font-size:18px;max-width:560px;margin:0;color:#E6F1F2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .chip b{color:var(--saf);font-weight:800}
+
+  /* ---------- sticky nav ---------- */
+  nav.bar{position:sticky;top:0;z-index:500;background:rgba(244,247,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.bar .in{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto;scrollbar-width:none}
+  nav.bar .in::-webkit-scrollbar{display:none}
+  nav.bar a{flex:none;font-size:13.5px;font-weight:700;color:var(--ink);padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+  nav.bar a.on{background:var(--sea);border-color:var(--sea);color:#fff}
+
+  /* ---------- intro & toc ---------- */
+  .intro{background:#fff;border-radius:var(--r);padding:20px;margin:16px 0 0;position:relative;box-shadow:0 10px 30px rgba(11,85,99,.10)}
+  .intro p{margin:0;font-size:16.5px}
+  .intro p b{color:var(--sea)}
+  .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px}
+  .toc a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px;color:var(--ink);border:1px solid var(--line);transition:.15s}
+  .toc a:hover{border-color:var(--sea2);transform:translateY(-1px)}
+  .toc .ic{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--sky)}
+  .toc b{display:block;font-size:14.5px;line-height:1.2}
+  .toc small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:2px}
+
+  /* ---------- sections ---------- */
+  section{padding:38px 0 8px}
+  .sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .star{flex:none;width:34px;height:34px}
+  .sh .n{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--pom)}
+  h2{font:700 26px/1.2 var(--head);margin:4px 0 10px;color:var(--sea)}
+  h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+  .lead{font-size:16.5px;margin:0 0 18px;color:#2E3A46}
+  .mute{color:var(--mute)}
+  .orn{height:14px;margin:34px 0 0;background:
+      linear-gradient(135deg,transparent 33%,var(--pom) 33% 40%,transparent 40% 60%,var(--pom) 60% 67%,transparent 67%) 0 0/28px 14px repeat-x;
+      opacity:.35}
+
+  .card{background:#fff;border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+  .card + .card{margin-top:12px}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--sky);color:var(--sea);margin:0 4px 6px 0}
+  .tag.love{background:var(--pom);color:#fff}
+  .tag.saf{background:var(--saf);color:#3B2A00}
+  .addr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;color:var(--mute);margin-top:8px}
+  .addr a{display:inline-flex;align-items:center;gap:4px;background:var(--sky);color:var(--sea);padding:4px 10px;border-radius:99px;font-size:13px}
+
+  /* ---------- placeholders ---------- */
+  .ph{position:relative;overflow:hidden;border-radius:14px;background:
+      repeating-linear-gradient(45deg,#E4EEF0 0 12px,#EEF4F5 12px 24px);display:flex;align-items:center;justify-content:center;min-height:120px;margin:0}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph .lbl{text-align:center;color:#5A7380;font-size:12.5px;padding:10px}
+  .ph .lbl b{display:block;color:var(--sea);font-size:13.5px}
+  .ph .lbl code{font-size:11.5px;background:#fff;padding:1px 6px;border-radius:6px}
+  .ph.has-img .lbl{display:none}
+
+  /* ---------- season ---------- */
+  .cal{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0 10px}
+  .cal div{text-align:center;padding:10px 0 8px;border-radius:10px;font-size:12px;font-weight:800;background:#E7ECEF;color:#5B6875}
+  .cal div small{display:block;font-weight:600;font-size:11px;margin-top:2px}
+  .cal .best{background:var(--sea);color:#fff}
+  .cal .good{background:#9ED3D6;color:var(--sea)}
+  .cal .hot{background:#F8C9C4;color:#9B2C24}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:16px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .seasons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .seasons .card{padding:14px}
+  .seasons .card + .card{margin-top:0}
+  .seasons .em{font-size:24px}
+  .seasons b{display:block;margin:4px 0 2px}
+  .seasons p{margin:0;font-size:14px;color:#3A4651}
+
+  /* ---------- hotels ---------- */
+  .map{height:300px;border-radius:var(--r);border:1px solid var(--line);background:#E7ECEF;z-index:1}
+  .tiles-muted{filter:grayscale(.75) contrast(.95) brightness(1.05)}
+  .hotel{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:start}
+  .hw{background:var(--sky);border-radius:14px;padding:12px 4px 10px;text-align:center;color:var(--sea)}
+  .hw b{display:block;font:700 26px/1 var(--head)}
+  .hw span{display:block;font-size:11px;font-weight:700;line-height:1.25;margin-top:5px}
+  .hw.top{background:var(--pom);color:#fff}
+  .meter{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+  .price{font-weight:800;color:var(--sea);letter-spacing:.06em}
+  .price i{color:#C9D3DA;font-style:normal}
+  .walk{display:inline-flex;align-items:center;gap:6px}
+  .walk .b{display:inline-block;height:7px;border-radius:9px;background:var(--sea2)}
+  .walk .bg{display:inline-block;width:70px;height:7px;border-radius:9px;background:#E3E9EC;overflow:hidden}
+
+  /* ---------- sights ---------- */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid .card + .card{margin-top:0}
+  .sight{padding:0;overflow:hidden}
+  .sight .ph{border-radius:0;height:150px}
+  .sight .t{padding:14px}
+  .sight p{margin:0;font-size:15px;color:#33404C}
+  .meh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .meh .card{background:#fff;border:1px dashed #CBD5DB}
+  .meh .card + .card{margin-top:0}
+  .meh h3{font-size:16px}
+  .meh p{margin:0;font-size:14.5px;color:#4A5662}
+
+  /* ---------- routes ---------- */
+  .route .map{height:380px}
+  .rk{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+  .rk span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700}
+  .rk b{color:var(--pom)}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps > li{position:relative;padding:0 0 16px 46px;font-size:15.5px}
+  ol.steps > li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;font:800 14px var(--body);display:flex;align-items:center;justify-content:center}
+  ol.steps > li.cafe::before{background:var(--pom)}
+  ol.steps > li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;border-left:2px dotted #A9C9CD}
+  ol.steps > li.go{padding-bottom:12px;color:var(--mute);font-style:italic;font-size:14.5px}
+  ol.steps > li.go::before{counter-increment:none;content:"🚶";background:none;font-size:16px;width:32px;height:24px}
+  ol.steps > li.free{font-style:normal}
+  ol.steps > li.free::before{content:"🧭"}
+  ol.steps b{color:var(--sea)}
+  .gbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--sea);color:#fff !important;border-radius:14px;padding:14px;font-size:15.5px;font-weight:800;margin-top:6px}
+  .pin{background:var(--sea);color:#fff;border:2.5px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font:800 12px var(--body);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .pin.cafe{background:var(--pom)}
+  .pin.end{background:var(--ink)}
+  .pin.hotel{background:var(--pom);width:auto;padding:0 8px;border-radius:99px;white-space:nowrap;font-size:11.5px;height:26px}
+  .pin.oc{background:var(--saf);color:#3B2A00;width:auto;padding:0 9px;border-radius:99px;white-space:nowrap;font-size:11.5px;height:26px}
+
+  /* ---------- food ---------- */
+  .eat .card{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+  .eat h3{font-size:17px}
+  .eat .k{font-size:13px;color:var(--mute);font-weight:600}
+  .eat p{grid-column:1/-1;margin:4px 0 0;font-size:15px;color:#33404C}
+  .eat .addr{grid-column:1/-1}
+  .dishes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .dishes .ph{height:110px;min-height:110px;margin-bottom:8px}
+  .dishes .ph .lbl code{display:none}
+  .dishes b{font-size:15px;color:var(--sea)}
+  .dishes p{margin:2px 0 0;font-size:13.5px;color:#4A5662;line-height:1.4}
+
+  .fig{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:16px}
+  .fig .ph{height:130px;min-height:130px}
+  .fig .ph .lbl code{display:none}
+  .fig p{margin:0;font-size:15px;color:#33404C}
+  @media (max-width:640px){ .fig{grid-template-columns:1fr} .fig .ph{height:180px} }
+
+  /* ---------- day trips ---------- */
+  .dist{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px 10px;margin-bottom:14px}
+  .dist .row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin-bottom:12px}
+  .dist .nm{font-size:14px;font-weight:700;line-height:1.2}
+  .dist .nm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+  .dist .trk{position:relative;height:28px;background:#EEF3F5;border-radius:99px}
+  .dist .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--sea2),var(--sea));display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+  .dist .fill.n{background:linear-gradient(90deg,#F7C56A,var(--saf));color:#3B2A00}
+  .dist .cap{font-size:12px;color:var(--mute);margin:2px 0 6px}
+
+  /* ---------- plan ---------- */
+  .days{display:grid;gap:12px}
+  .day{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+  .day .hd{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--sea);color:#fff}
+  .day .hd .d{font:700 22px var(--head);color:var(--saf)}
+  .day .hd b{font-size:16px}
+  .day ul{list-style:none;margin:0;padding:6px 16px 10px}
+  .day li{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .day li:last-child{border-bottom:none}
+  .day li span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--pom);padding-top:2px}
+  .day.opt .hd{background:#fff;color:var(--ink);border-bottom:1px dashed #CBD5DB}
+  .day.opt .hd .d{color:var(--pom)}
+
+  /* ---------- practical ---------- */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .facts .card + .card{margin-top:0}
+  .facts .em{font-size:26px;line-height:1}
+  .facts h3{margin:8px 0 4px;font-size:16.5px}
+  .facts p{margin:0;font-size:14.5px;color:#3A4651}
+  .phr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .phr div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--mute)}
+  .phr b{display:block;color:var(--sea);font-size:15px}
+  .phr i{display:block;font-style:normal;color:var(--pom);font-weight:700;font-size:13px;margin:1px 0 3px}
+  .bring{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .bring .card + .card{margin-top:0}
+  .bring .em{font-size:28px}
+  .bring b{display:block;margin:6px 0 2px}
+  .bring p{margin:0;font-size:14px;color:#4A5662}
+
+  /* ---------- footer / tg ---------- */
+  footer{padding:30px 16px 40px}
+  .tg{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:16px;
+    text-decoration:none;color:#fff !important;background:linear-gradient(135deg,#2aabee,#229ed9);
+    box-shadow:0 8px 22px rgba(34,158,217,.35);transition:.15s}
+  .tg:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,158,217,.45)}
+  .tg:active{transform:scale(.99)}
+  .tg svg{flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
+  .tg-tx{display:flex;flex-direction:column;line-height:1.32;min-width:0}
+  .tg-tx b{font-size:16px;font-weight:700}
+  .tg-tx span{font-size:12.5px;opacity:.92}
+  .tg-badge{margin-left:auto;flex:none;background:rgba(255,255,255,.22);color:#fff;font-size:12.5px;
+    font-weight:700;padding:7px 12px;border-radius:99px;white-space:nowrap}
+  .credits{font-size:12px;color:var(--mute);margin-top:16px;text-align:center}
+  .totop{position:fixed;right:14px;bottom:16px;z-index:600;width:46px;height:46px;border-radius:50%;background:var(--sea);color:#fff !important;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 18px rgba(11,85,99,.35);opacity:0;pointer-events:none;transition:.2s}
+  .totop.show{opacity:1;pointer-events:auto}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:640px){
+    body{font-size:15.5px}
+    .hero h1{font-size:50px}
+    .hero .sub{font-size:16.5px}
+    header.hero{min-height:470px}
+    h2{font-size:22px}
+    .grid,.meh{grid-template-columns:1fr}
+    .facts{gap:8px}
+    .facts .card{padding:12px}
+    .facts p{font-size:13.5px}
+    .seasons{grid-template-columns:1fr}
+    .dishes{grid-template-columns:1fr 1fr}
+    .bring{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .bring .card{padding:12px}
+    .phr{grid-template-columns:1fr 1fr}
+    .cal{grid-template-columns:repeat(6,1fr)}
+    .route .map{height:340px}
+    .sight .ph{height:180px}
+  }
+  .map{position:relative}
+  .map-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="star" viewBox="0 0 40 40">
+    <rect x="9" y="9" width="22" height="22" rx="2" fill="#D6453D"/>
+    <rect x="9" y="9" width="22" height="22" rx="2" fill="#F4B23E" transform="rotate(45 20 20)"/>
+    <circle cx="20" cy="20" r="6.5" fill="#0B5563"/>
+    <circle cx="20" cy="20" r="2.6" fill="#fff"/>
+  </symbol>
+</svg>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <figure class="ph has-img" data-img="maiden.jpg" data-label="Девичья башня"><img src="img/maiden.jpg" alt="Девичья башня" loading="lazy"></figure>
+  <div class="wrap">
+    <div class="kicker"><svg class="star" style="width:22px;height:22px"><use href="#star"/></svg>Гайд от друзей · Азербайджан</div>
+    <h1>Баку</h1>
+    <p class="sub">Наши любимые места, два пеших маршрута и всё, что пригодится, чтобы влюбиться в этот город с первого дня</p>
+    <div class="chips">
+      <span class="chip">🗓 <b>4–5 дней</b> хватит</span>
+      <span class="chip">☀️ лучше всего <b>в мае</b></span>
+      <span class="chip">✈️ <b>~3 ч</b> из Москвы</span>
+      <span class="chip">🗣 говорят <b>по-русски</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar"><div class="in">
+  <a href="#season">Когда ехать</a><a href="#stay">Где жить</a><a href="#see">Что смотреть</a><a href="#route1">Маршрут 1</a><a href="#route2">Маршрут 2</a><a href="#eat">Еда</a><a href="#trips">За город</a><a href="#plan">План</a><a href="#tips">Полезное</a>
+</div></nav>
+
+<main class="wrap">
+  <div class="intro">
+    <p>Баку — <b>богатый современный восточный город</b> с большим центром во французском стиле, морем и классной природой вокруг. Тут проводят «Формулу-1», приезжают с концертами известные группы, есть Zara и точно есть чем заняться. Почти всё самое интересное в центре, а ещё три места стоят того, чтобы выехать из города примерно на час.</p>
+  </div>
+
+  <div class="toc">
+    <a href="#season"><span class="ic">☀️</span><span><b>Когда ехать</b><small>погода по месяцам</small></span></a>
+    <a href="#stay"><span class="ic">🛏</span><span><b>Где жить</b><small>5 отелей у центра</small></span></a>
+    <a href="#see"><span class="ic">🏛</span><span><b>Что смотреть</b><small>места и антитоп</small></span></a>
+    <a href="#route1"><span class="ic">🌳</span><span><b>Маршрут 1</b><small>Баку нефтяного бума</small></span></a>
+    <a href="#route2"><span class="ic">🏰</span><span><b>Маршрут 2</b><small>Старый город и кино</small></span></a>
+    <a href="#eat"><span class="ic">🥟</span><span><b>Еда</b><small>где и что есть</small></span></a>
+    <a href="#trips"><span class="ic">🌋</span><span><b>За город</b><small>вулканы и петроглифы</small></span></a>
+    <a href="#plan"><span class="ic">🗺</span><span><b>План на 4 дня</b><small>готовая программа</small></span></a>
+    <a href="#tips"><span class="ic">🧳</span><span><b>Полезное</b><small>такси, правила, сувениры</small></span></a>
+  </div>
+
+  <!-- ================= SEASON ================= -->
+  <section id="season">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Когда ехать</span></div>
+    <h2>Май — лучший месяц, а июль и август лучше пропустить</h2>
+
+    <div class="cal">
+      <div>Янв<small>+4°</small></div><div>Фев<small>+5°</small></div><div>Мар<small>+8°</small></div><div class="good">Апр<small>+14°</small></div>
+      <div class="best">Май<small>+20°</small></div><div class="good">Июн<small>+25°</small></div><div class="hot">Июл<small>+28°</small></div><div class="hot">Авг<small>+28°</small></div>
+      <div class="good">Сен<small>+24°</small></div><div class="good">Окт<small>+18°</small></div><div class="good">Ноя<small>+12°</small></div><div>Дек<small>+7°</small></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--sea)"></i>лучшее время</span>
+      <span><i style="background:#9ED3D6"></i>комфортно</span>
+      <span><i style="background:#F8C9C4"></i>очень жарко</span>
+      <span><i style="background:#E7ECEF"></i>прохладно</span>
+    </div>
+
+    <div class="seasons">
+      <div class="card"><div class="em">🌸</div><b>Конец апреля — начало июня</b><p>Уже тепло, но ещё не адски жарко. Идеально для прогулок пешком.</p></div>
+      <div class="card"><div class="em">🍂</div><b>Сентябрь — середина ноября</b><p>В начале сентября уже не так жарко, примерно как московским летом. А в ноябре есть хорошие шансы на тёплые солнечные дни, как ясный сентябрь в Москве.</p></div>
+      <div class="card"><div class="em">🥵</div><b>Июль — август</b><p>Очень жарко, гулять тяжело. Эти месяцы мы бы не выбирали.</p></div>
+    </div>
+    <p class="mute" style="font-size:14px;margin-top:12px">🌬 Баку называют городом ветров, и ветер тут правда бывает. Но в тёплый сезон он не холодный, скорее освежает.</p>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= STAY ================= -->
+  <section id="stay">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Где жить</span></div>
+    <h2>В историческом центре или совсем рядом с ним</h2>
+    <p class="lead">Все пять отелей в нашем списке либо в историческом центре, либо в нескольких минутах от него. Жёлтая метка на карте — Старый город.</p>
+    <div class="map" id="mapHotels"><div class="map-off">🗺 Карта появится, если открыть файл в браузере (Safari / Chrome)</div></div>
+
+    <div style="margin-top:14px">
+      <div class="card hotel">
+        <div class="hw top"><b>5</b><span>мин пешком до Старого города</span></div>
+        <div><span class="tag love">Наш фаворит</span><h3>The Merchant Baku</h3>
+          <p style="margin:0;font-size:15px">Просто офигенное место: красиво, стильно, отличный сервис и самое удобное расположение, прямо в историческом центре у стен Старого города. Минус один: дороговато. А ещё тут лучший бар (о нём в разделе про еду).</p>
+          <div class="meter" data-walk="h1"><span class="price">$$$$</span></div>
+          <div class="addr" data-addr="h1"><span>📍 Aziz Aliyev st 4/6, у стен Старого города</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36753,49.83796" target="_blank">на карте ↗</a></div></div>
+      </div>
+      <div class="card hotel">
+        <div class="hw"><b>25</b><span>мин пешком до Старого города</span></div>
+        <div><h3>Mercure Baku City</h3>
+          <p style="margin:0;font-size:15px">Хороший ремонт и вкусные завтраки. Чуть в стороне от исторического центра, но в хорошем районе.</p>
+          <div class="meter" data-walk="h2"><span class="price">$$<i>$$</i></span></div>
+          <div class="addr" data-addr="h2"><span>📍 Ismayil bey Gutgashinli st 119, Ясамал</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37605,49.81998" target="_blank">на карте ↗</a></div></div>
+      </div>
+      <div class="card hotel">
+        <div class="hw"><b>20</b><span>мин пешком до Старого города</span></div>
+        <div><h3>Radisson</h3>
+          <p style="margin:0;font-size:15px">Надёжная сетевая классика рядом с набережной, недалеко от центра.</p>
+          <div class="meter" data-walk="h3"><span class="price">$$$<i>$</i></span></div>
+          <div class="addr" data-addr="h3"><span>📍 Azadlig ave 1, напротив Park Bulvar</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37156,49.84895" target="_blank">на карте ↗</a></div></div>
+      </div>
+      <div class="card hotel">
+        <div class="hw"><b>15</b><span>мин пешком до Старого города</span></div>
+        <div><h3>Courtyard by Marriott</h3>
+          <p style="margin:0;font-size:15px">Сюда часто селят командированных. Расположение немного неудобное, но отель вполне достойный.</p>
+          <div class="meter" data-walk="h4"><span class="price">$$$<i>$</i></span></div>
+          <div class="addr" data-addr="h4"><span>📍 Mirza Ibrahimov st, р-н м. «28 Мая»</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37671,49.83489" target="_blank">на карте ↗</a></div></div>
+      </div>
+      <div class="card hotel">
+        <div class="hw"><b>25</b><span>мин пешком до Старого города</span></div>
+        <div><span class="tag saf">Цена/качество</span><h3>Park Way Inn Hotel &amp; SPA</h3>
+          <p style="margin:0;font-size:15px">Бюджетный вариант: недорого, а всё нужное есть.</p>
+          <div class="meter" data-walk="h5"><span class="price">$<i>$$$</i></span></div>
+          <div class="addr" data-addr="h5"><span>📍 Jafar Jabbarli st 29, р-н м. «28 Мая»</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.38191,49.82933" target="_blank">на карте ↗</a></div></div>
+      </div>
+    </div>
+    <p class="mute" style="font-size:13px;margin-top:10px">Цифра слева — сколько примерно идти пешком до ворот Старого города. $ — сравнение отелей между собой по цене.</p>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= SEE ================= -->
+  <section id="see">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Что смотреть</span></div>
+    <h2>Наш список мест, ради которых стоит ехать</h2>
+
+    <div class="grid">
+      <div class="card sight"><figure class="ph has-img" data-img="old-city.jpg" data-label="Старый город"><img src="img/old-city.jpg" alt="Старый город" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Старый город</h3><p>Средневековые улочки внутри крепостной стены. Тут снимали «Бриллиантовую руку». Подробно в маршруте 2.</p><div class="addr"><a href="#route2">🧭 Маршрут 2</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="maiden-night.jpg" data-label="Девичья башня"><img src="img/maiden-night.jpg" alt="Девичья башня" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Девичья башня</h3><p>Главный символ города, стоит у самого края Старого города.</p><div class="addr" data-addr="s1"><span>📍 Ичеришехер, со стороны пр. Нефтяников</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36615,49.83727" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="nizami-street.jpg" data-label="Улицы нефтяного бума"><img src="img/nizami-street.jpg" alt="Улицы нефтяного бума" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Улицы нефтяного бума</h3><p>Особняки нефтяных магнатов, французская архитектура, платаны. Ради этого Баку и называют «восточным Парижем».</p><div class="addr"><a href="#route1">🧭 Маршрут 1</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="heydar-aliyev-center.jpg" data-label="Центр Гейдара Алиева"><img src="img/heydar-aliyev-center.jpg" alt="Центр Гейдара Алиева" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Центр Гейдара Алиева</h3><p>Волна из белого бетона, здание Захи Хадид. Внутри музей и выставки.</p><div class="addr" data-addr="s4"><span>📍 Heydar Aliyev ave 1</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.39616,49.86768" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="boulevard.jpg" data-label="Бакинский бульвар"><img src="img/boulevard.jpg" alt="Бакинский бульвар" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Бакинский бульвар</h3><p>Длинная набережная у моря. Хороша и днём, и вечером.</p><div class="addr" data-addr="s10"><span>📍 Neftchilar ave, Приморский бульвар</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.3642,49.8396" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="book-center.jpg" data-label="Книжный центр"><img src="img/book-center.jpg" alt="Книжный центр" loading="lazy"></figure><div class="t"><h3>Бакинский книжный центр</h3><p>Огромный и очень фотогеничный книжный на несколько этажей. Здесь же покупаем открытки.</p><div class="addr" data-addr="s3"><span>📍 Uzeyir Hajibeyov st 5</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.3714,49.84149" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="taghiyev-museum.jpg" data-label="Музей Тагиева"><img src="img/taghiyev-museum.jpg" alt="Музей Тагиева" loading="lazy"></figure><div class="t"><h3>Музей истории (дворец Тагиева)</h3><p>Национальный музей истории в особняке нефтяного магната — местный Эрмитаж на минималках. Если кроме Центра Захи Хадид очень хочется ещё какой-то музей, то сюда.</p><div class="addr" data-addr="s9"><span>📍 Zeynalabdin Taghiyev st 4</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36935,49.84007" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="nobel.jpg" data-label="Вилла Петролеа"><img src="img/nobel.jpg" alt="Вилла Петролеа" loading="lazy"></figure><div class="t"><h3>Музей Нобелей (Вилла Петролеа)</h3><p>Здесь жил и развивал нефтепромыслы тот самый Нобель. Попасть сюда непросто, но точно стоит. Если на экскурсию не записались или ближайшей нет, постучите в служебное помещение и договоритесь с сотрудниками музея на месте. Мы так и сделали 😉</p><div class="addr" data-addr="s6"><span>📍 Nobel ave 57/2, Белый город</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37995,49.89378" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="white-city.jpg" data-label="Белый город"><img src="img/white-city.jpg" alt="Белый город" loading="lazy"></figure><div class="t"><h3>Белый город</h3><p>Новый элитный район с кучей красивых кофеен. Гулять тут лучше днём. Для интересующихся: до 2000-х здесь стояли нефтяные заводы и место называлось Чёрный город. А потом случился ребрендинг 😎</p><div class="addr" data-addr="s5"><span>📍 Бульвар Белого города, 8 Noyabr ave</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37314,49.87569" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="botanical.jpg" data-label="Ботанический сад"><img src="img/botanical.jpg" alt="Ботанический сад" loading="lazy"></figure><div class="t"><h3>Ботанический сад</h3><p>Прекрасный огромный сад с кучей растений и дорожкой на высоте деревьев. Тут точно стоит провести время.</p><div class="addr" data-addr="s8"><span>📍 Badamdar highway 40</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.35737,49.812" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="oil-pumps.jpg" data-label="Нефтекачалки"><img src="img/oil-pumps.jpg" alt="Нефтекачалки" loading="lazy"></figure><div class="t"><h3>Нефтекачалки Биби-Эйбата</h3><p>Первые нефтекачалки, теперь это мини-музей под открытым небом. Если интересно, с чего начиналась нефтянка в Российской империи, да и, пожалуй, во всём мире, вам сюда. Мальчикам особенно зайдёт. Пешком не дойти, нужно такси.</p><div class="addr" data-addr="s7"><span>📍 Шоссе Баилов — Биби-Эйбат</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.31989,49.83089" target="_blank">на карте ↗</a></div></div></div>
+    </div>
+
+    <h3 style="margin-top:22px">🤷 Антитоп: можно пропустить</h3>
+    <div class="meh">
+      <div class="card"><h3>Маленькая Венеция</h3><p>Ресторан на набережной, где можно покататься на гондоле. Довольно немодный, давно устарел.</p></div>
+      <div class="card"><h3>Музей ковров</h3><p>Здание в форме свёрнутого ковра выглядит эффектно, но сам музей нас не впечатлил.</p></div>
+    </div>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= ROUTE 1 ================= -->
+  <section id="route1" class="route">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Маршрут 1 · пешком</span></div>
+    <h2>По улицам нефтяного бума: от Оперы до Девичьей башни</h2>    <div class="map" id="map1"><div class="map-off">🗺 Карта появится, если открыть файл в браузере (Safari / Chrome)</div></div>
+    <div class="rk"><span>🚶 <b data-km="1">~1,8 км</b></span><span>⏱ 2–3 часа</span><span>☕ кофе на балконе</span></div>
+    <ol class="steps">
+      <li><b>Театр оперы и балета</b>. Стартуем на улице Низами.</li>
+      <li class="go">Идём по улице Низами. Здесь же классный ресторан Gazelli, о нём в разделе про еду.</li>
+      <li><b>Дом Ландау</b> на пересечении Низами и Самеда Вургуна. Здесь жил будущий нобелевский лауреат. Фоткаемся с видом на башенку дома и у таблички на фасаде с профилем Ландау.</li>
+      <li class="go">Сворачиваем налево на Самеда Вургуна (по ходу движения машин) и идём до улицы Узеира Гаджибекова.</li>
+      <li><b>Бакинский книжный центр</b> на улице Узеира Гаджибекова. Излюбленное инстаграмное место местной молодёжи.</li>
+      <li><b>Сад Хагани</b>. В советское время его называли Молоканским садиком: молокане — течение христиан, сосланных из России.</li>
+      <li class="cafe"><b>United Coffee Beans</b>. Сворачиваем на улицу Расула Рзы, кофейня сразу за поворотом. Обязательно садитесь на балконе второго этажа: оттуда видно архитектуру, а над головой мозаика.</li>
+      <li><b>Улица Зарифы Алиевой</b>: французская архитектура и старые платаны.</li>
+      <li class="cafe"><b>Сквер «Белые фонтаны»</b> из высоченных красивых платанов. Это любимый сквер автора ❤️ Рядом неплохой ресторанчик Paris Bistro.</li>
+      <li><b>Проспект Нефтяников</b>. Выходим к Девичьей башне и входу в Старый город. Отсюда можно сразу начать маршрут 2.</li>
+    </ol>
+    <a class="gbtn" id="gmaps1" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.37474,49.84535&amp;destination=40.3656,49.8379&amp;waypoints=40.3733,49.84212%7C40.3714,49.84149%7C40.3716,49.8404%7C40.36987,49.84021%7C40.3687,49.8397%7C40.36794,49.83826" target="_blank">📍 Открыть маршрут в Google Maps</a>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= ROUTE 2 ================= -->
+  <section id="route2" class="route">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Маршрут 2 · пешком</span></div>
+    <h2>Старый город по следам «Бриллиантовой руки» и сад с попугаями</h2>
+    <div class="map" id="map2"><div class="map-off">🗺 Карта появится, если открыть файл в браузере (Safari / Chrome)</div></div>
+    <div class="rk"><span>🚶 <b data-km="2">~2,0 км</b></span><span>⏱ 2–3 часа</span><span>🎬 места съёмок</span><span>🦜 попугаи</span></div>
+    <ol class="steps">
+      <li><b>Памятник Низами Гянджеви</b>. Отсюда идём к крепостной стене.</li>
+      <li><b>Главные ворота</b>. Проходим через них у правой шемахинской башни (помните Шамаханскую царицу? 😉) и идём прямо по широкой улице мимо старинных домов с большими балконами.</li>
+      <li><b>«Руссо туристо, облико морале»</b>. Спросите у местных, где тут героиня фильма зазывала туристов, место знают все.</li>
+      <li class="go free"><b>Дальше гуляем как хотим</b>. Бродите в любую сторону, попробуйте забуриться по улочкам-лабиринтам в самую глубину Старого города. Это совершенно безопасно и очень интересно, а тупиков почти нет: куда-нибудь да выйдете.</li>
+      <li class="cafe"><b>«Поскользнулся, упал, очнулся — гипс»</b>. Заканчиваем у поворота, где герой Никулина заработал закрытый перелом. Ориентир — кафе «Чёрт побери».</li>
+      <li><b>Сад Филармонии</b>. Выходим из Старого города через крепостную стену и поднимаемся по саду вдоль крепостной стены.</li>
+      <li><b>Филармония</b>. Ищите на верхушках деревьев ярко-зелёных попугаев 🦜, кусты роз высотой метра три и белый фонтан. Тут любят фотографироваться молодожёны.</li>
+      <li><b>Метро «Ичеришехер»</b>. Идём выше через парк.</li>
+      <li><b>Здание мэрии</b> с башней. Финиш!</li>
+    </ol>
+    <a class="gbtn" id="gmaps2" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=40.36958,49.83518&amp;destination=40.36684,49.83185&amp;waypoints=40.36876,49.83629%7C40.36782,49.83577%7C40.36409,49.83327%7C40.36427,49.83285%7C40.36412,49.83167%7C40.36596,49.83165" target="_blank">📍 Открыть маршрут в Google Maps</a>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= EAT ================= -->
+  <section id="eat">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Еда</span></div>
+    <h2>Где вкусно поесть</h2>
+    <p class="lead">Ресторанов местной кухни очень много. Хорошее вино и коктейли нам встретились только в нескольких местах, их мы тоже отметили. Местные почти не пьют, поэтому культуры вина тут почти нет.</p>
+
+    <div class="eat">
+      <div class="card"><div><span class="tag love">Лучший в центре</span><h3>Gazelli</h3></div><span class="price">$$$</span><span class="k">европейская кухня · вино · коктейли</span><p>Шеф Тимур Пивкин — бакинец, его команда кондитеров стажировалась в Петербурге. Неплохая винная карта и классный интерьер. А если пройти ресторан насквозь, попадёте в галерею.</p><div class="addr" data-addr="r1"><span>📍 Nizami st 93, рядом с Оперой</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37437,49.84496" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag">Коктейли</span><h3>Бар в отеле The Merchant</h3></div><span class="price">$$$</span><span class="k">бар · пускают не только гостей</span><p>Очень красиво и фотогенично внутри, классные коктейли.</p><div class="addr" data-addr="r3"><span>📍 Отель The Merchant, Aziz Aliyev st 4/6</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36753,49.83796" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag love">Вид на Старый город</span><h3>Maurice</h3></div><span class="price">$$$</span><span class="k">европейская кухня · терраса на крыше · с 16:00</span><p>Классный ресторан прямо внутри Старого города, с террасой на крыше и видом на крыши Ичеришехер. Открывается в 16:00, так что можно прийти к закату.</p><div class="addr" data-addr="r10"><span>📍 Farid Aliyev st 32, Ичеришехер</span><a href="https://maps.app.goo.gl/zkXnEvhF6EX56VTK9" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><h3>Paris Bistro</h3></div><span class="price">$$</span><span class="k">французская · завтраки</span><p>Луковый суп, круассаны и завтраки. Большая винная карта, но официанты в ней не всегда разбираются.</p><div class="addr" data-addr="r2"><span>📍 Zarifa Aliyeva st 1/4</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36794,49.83826" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><h3>Central Baku</h3></div><span class="price">$$</span><span class="k">европейская кухня</span><p>Хороший ресторан с европейской кухней.</p><div class="addr" data-addr="r4"><span>📍 Rasul Rza st 41A / Nizami st 75</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.37266,49.83855" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><h3>«Сыроварня»</h3></div><span class="price">$$</span><span class="k">московский ресторан · бизнес-ланчи</span><p>Меню разнообразнее, чем у местных ресторанов, а днём есть бизнес-ланчи.</p><div class="addr" data-addr="r5"><span>📍 Zarifa Aliyeva st 2/4</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36801,49.83877" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag">Для любителей мяса</span><h3>Sahil</h3></div><span class="price">$$</span><span class="k">мясо · на бульваре</span><p>Ресторан у метро «Сахил», прямо на бульваре.</p><div class="addr" data-addr="r7"><span>📍 Neftchilar ave 34a, бульвар, у м. «Сахил»</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36968,49.84564" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag saf">Цена/качество</span><h3>Meat Point</h3></div><span class="price">$</span><span class="k">простая еда · без алкоголя</span><p>Большое меню простой еды, чай и хороший сет с восточным кофе. Алкоголя нет совсем.</p><div class="addr" data-addr="r6"><span>📍 Xan Şuşinski st 90A, Нариманов</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Meat+Point+Xan+%C5%9Eu%C5%9Finski+90A+Bak%C4%B1" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag">Кутабы</span><h3>Кафе у древних бань</h3></div><span class="price">$</span><span class="k">Старый город · у Девичьей башни</span><p>Рядом с раскопанными банями Гаджи Гаиба. Сюда мы ходим за кутабами и чаем в армуду.</p></div>
+      <div class="card"><div><span class="tag">Кофе</span><h3>United Coffee Beans</h3></div><span class="price">$</span><span class="k">кофейня · точка маршрута 1</span><p>Хороший кофе и балкон второго этажа с мозаикой.</p><div class="addr" data-addr="r8"><span>📍 Yusif Mammadaliyev st 6</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.36987,49.84021" target="_blank">на карте ↗</a></div></div>
+      <div class="card"><div><span class="tag">Кофе</span><h3>Кофейни Белого города</h3></div><span class="price">$$</span><span class="k">кофе · завтраки</span><p>Много красивых кофеен для фото. Идти можно без плана, просто заходите в те, что понравятся.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 12px">🥟 Что обязательно попробовать</h3>
+    <div class="dishes">
+      <div><figure class="ph has-img" data-img="qutab.jpg" data-label="Кутабы"><img src="img/qutab.jpg" alt="Кутабы" loading="lazy"></figure><b>Кутабы!</b><p>Тонкие лепёшки с начинкой: зелень, мясо, сыр.</p></div>
+      <div><figure class="ph has-img" data-img="dushbara.jpg" data-label="Дюшбара"><img src="img/dushbara.jpg" alt="Дюшбара" loading="lazy"></figure><b>Дюшбара</b><p>Вкусный супчик с малюсенькими пельмешками.</p></div>
+      <div><figure class="ph has-img" data-img="dolma.jpg" data-label="Долма"><img src="img/dolma.jpg" alt="Долма" loading="lazy"></figure><b>Долма</b><p>В виноградных листьях, классика.</p></div>
+      <div><figure class="ph has-img" data-img="lamb.jpg" data-label="Пистолетики"><img src="img/lamb.jpg" alt="Пистолетики" loading="lazy"></figure><b>«Пистолетики»</b><p>Бараньи рёбрышки на косточке.</p></div>
+      <div><figure class="ph has-img" data-img="pakhlava.jpg" data-label="Пахлава"><img src="img/pakhlava.jpg" alt="Пахлава" loading="lazy"></figure><b>Пахлава и сладости</b><p>Ромбики с орехами, отличный подарок домой.</p></div>
+      <div><figure class="ph has-img" data-img="shorgogal.jpg" data-label="Шоргогал"><img src="img/shorgogal.jpg" alt="Шоргогал" loading="lazy"></figure><b>Шоргогал</b><p>Несладкая «сладость»: слоёная булочка с пряностями.</p></div>
+      <div><figure class="ph has-img" data-img="coffee.jpg" data-label="Кофе по-турецки"><img src="img/coffee.jpg" alt="Кофе по-турецки" loading="lazy"></figure><b>Кофе по-турецки</b><p>Лучше сетом со сладостями.</p></div>
+      <div><figure class="ph has-img" data-img="tea.jpg" data-label="Чай"><img src="img/tea.jpg" alt="Чай" loading="lazy"></figure><b>Чай в армуду</b><p>В стаканчике-груше и с вареньем.</p></div>
+    </div>
+    <div class="fig">
+      <figure class="ph has-img" data-img="figs.jpg" data-label="Жёлтый инжир"><img src="img/figs.jpg" alt="Жёлтый инжир" loading="lazy"></figure>
+      <div>
+        <span class="tag saf">Сезон: конец лета — осень</span>
+        <h3>Жёлтый инжир</h3>
+        <p>Обязательно попробуйте местный жёлтый инжир: медовый, нежный, тает во рту. После него вы поймёте, что фиолетовый инжир, к которому мы привыкли дома, — отстой 🙃</p>
+      </div>
+    </div>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= TRIPS ================= -->
+  <section id="trips">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">За город</span></div>
+    <h2>Три места, ради которых стоит выехать из Баку</h2>
+    <p class="lead">Это не так далеко, как кажется. В Старом городе полно турагентств, которые возят туда группами каждый день, достаточно зайти и записаться. А можно взять такси на полдня.</p>
+
+    <div class="dist">
+      <div class="cap">Сколько ехать из центра Баку на машине (примерно)</div>
+      <div class="row"><div class="nm">Нефтекачалки<small>Биби-Эйбат, юг</small></div><div class="trk"><div class="fill" style="width:20%">20 мин</div></div></div>
+      <div class="row"><div class="nm">Гобустан<small>петроглифы, юг</small></div><div class="trk"><div class="fill" style="width:58%">~1 час · 60 км</div></div></div>
+      <div class="row"><div class="nm">Грязевые вулканы<small>рядом с Гобустаном</small></div><div class="trk"><div class="fill" style="width:75%">~1 ч 15 мин</div></div></div>
+      <div class="row"><div class="nm">Агатовые горы<small>Хызы, север</small></div><div class="trk"><div class="fill n" style="width:100%">~1,5 часа · 100 км</div></div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card sight"><figure class="ph has-img" data-img="gobustan.jpg" data-label="Гобустан"><img src="img/gobustan.jpg" alt="Гобустан" loading="lazy"></figure><div class="t"><span class="tag love">Must</span><h3>Гобустан</h3><p>Прекрасное место силы с петроглифами древних людей.</p><div class="addr" data-addr="a1"><span>📍 Пос. Гобустан, ~60 км к юго-западу</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.09773,49.38291" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="mud-volcanoes.jpg" data-label="Грязевые вулканы"><img src="img/mud-volcanoes.jpg" alt="Грязевые вулканы" loading="lazy"></figure><div class="t"><h3>Грязевые вулканы</h3><p>Рядом с Гобустаном, так что их удобно совместить в одну поездку. Обувь берите ту, которую не жалко.</p><div class="addr" data-addr="a2"><span>📍 Дашгиль, ~12 км южнее музея Гобустана</span><a href="https://www.google.com/maps/search/?api=1&amp;query=39.99647,49.4029" target="_blank">на карте ↗</a></div></div></div>
+      <div class="card sight"><figure class="ph has-img" data-img="agate.jpg" data-label="Агатовые горы"><img src="img/agate.jpg" alt="Агатовые горы" loading="lazy"></figure><div class="t"><h3>Агатовые горы</h3><p>Полосатые горы в районе Хызы. Они в другую сторону от Гобустана, на север, поэтому под них лучше выделить отдельный выезд.</p><div class="addr" data-addr="a3"><span>📍 Хызы, ~100 км к северу от Баку</span><a href="https://www.google.com/maps/search/?api=1&amp;query=40.87734,49.1971" target="_blank">на карте ↗</a></div></div></div>
+    </div>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section id="plan">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Готовый план</span></div>
+    <h2>Как мы бы провели четыре дня</h2>
+    <div class="days">
+      <div class="day"><div class="hd"><span class="d">1</span><b>Старый город и море</b></div><ul>
+        <li><span>Утро и день</span><div><a href="#route2">Маршрут 2</a> целиком: Старый город, места съёмок «Бриллиантовой руки», Девичья башня, сад Филармонии. Он довольно объёмный, так что не торопитесь</div></li>
+        <li><span>Обед</span><div>В одном из ресторанов Старого города или в Maurice на крыше (открывается в 16:00)</div></li>
+        <li><span>Вечер</span><div>Прогулка по бульвару и ужин в Gazelli</div></li></ul></div>
+      <div class="day"><div class="hd"><span class="d">2</span><b>Город нефтяного бума</b></div><ul>
+        <li><span>Утро</span><div><a href="#route1">Маршрут 1</a> с кофе на балконе United Coffee Beans</div></li>
+        <li><span>Обед</span><div>«Сыроварня»</div></li>
+        <li><span>День</span><div>Музей истории во дворце Тагиева, потом Центр Гейдара Алиева</div></li>
+        <li><span>Вечер</span><div>Ужин в Paris Bistro, потом коктейли в баре The Merchant</div></li></ul></div>
+      <div class="day"><div class="hd"><span class="d">3</span><b>Юг: нефть, петроглифы, вулканы</b></div><ul>
+        <li><span>Утро</span><div>Выезд с утра: нефтекачалки Биби-Эйбата по дороге, потом Гобустан</div></li>
+        <li><span>День</span><div>Грязевые вулканы, обратно в город</div></li>
+        <li><span>Вечер</span><div>Спокойный ужин в Meat Point: чай и сет с восточным кофе</div></li></ul></div>
+      <div class="day"><div class="hd"><span class="d">4</span><b>По настроению и прощальный ужин</b></div><ul>
+        <li><span>Утро</span><div>На выбор, что больше тянет: <b>Белый город и музей Нобелей</b> или <b>Ботанический сад</b></div></li>
+        <li><span>День</span><div>Кутабы и чай в армуду у древних бань, ковры и платки в Старом городе, открытки в Книжном центре</div></li>
+        <li><span>Вечер</span><div>Прощальный ужин в Sahil на бульваре</div></li></ul></div>
+      <div class="day opt"><div class="hd"><span class="d">+1</span><b>Если есть пятый день</b></div><ul>
+        <li><span>Весь день</span><div>Выезд на север, к агатовым горам</div></li></ul></div>
+    </div>
+    <div class="orn"></div>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section id="tips">
+    <div class="sh"><svg class="star"><use href="#star"/></svg><span class="n">Полезное</span></div>
+    <h2>Как всё устроено</h2>
+    <div class="facts">
+      <div class="card"><div class="em">🚕</div><h3>Такси</h3><p>Недорогое, работают Yandex Go и Uber. Это основной транспорт.</p></div>
+      <div class="card"><div class="em">🚇</div><h3>Метро</h3><p>Есть, но веток мало, так что по центру оно не очень полезно. Тут лучше ходить пешком.</p></div>
+      <div class="card"><div class="em">🗣</div><h3>Язык</h3><p>Большинство знает русский, молодёжь говорит по-английски.</p></div>
+      <div class="card"><div class="em">💵</div><h3>Деньги</h3><p>Манат (AZN): 1 AZN ≈ 48 ₽, 1 $ ≈ 1,7 AZN. Менять можно рубли, доллары и евро, лучше в городе, а не в аэропорту. Манаты с собой не увозите: туристам их вывоз запрещают, так что потратьте или обменяйте до вылета.</p></div>
+      <div class="card"><div class="em">💳</div><h3>Карты</h3><p>Visa и Mastercard иностранных банков принимают почти везде. Российские не работают: берите наличные ₽, $ или €.</p></div>
+      <div class="card"><div class="em">🧾</div><h3>Сколько стоит</h3><p>Такси по центру 4–8 AZN (200–400 ₽), кофе 4–7 AZN (200–350 ₽), ужин в хорошем ресторане 40–70 AZN (2–3,5 тыс. ₽) на человека.</p></div>
+      <div class="card"><div class="em">🌙</div><h3>Безопасность</h3><p>В городе спокойно, гулять вечером можно.</p></div>
+      <div class="card"><div class="em">🚬</div><h3>Курят везде</h3><p>Население почти не пьёт, но курит и любит кальяны. Дымят везде, в том числе в кафе.</p></div>
+      <div class="card"><div class="em">👗</div><h3>Одежда</h3><p>Взгляды на длину юбок и шорт слегка консервативные, но в центре туристы ходят в чём угодно.</p></div>
+      <div class="card"><div class="em">🤫</div><h3>Чего не делать</h3><p>Не обсуждать вслух Армению и Карабах.</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 12px">🎁 Что привезти</h3>
+    <div class="bring">
+      <div class="card"><div class="em">🧣</div><b>Ковры и платки</b><p>Палантины и ковры из лавок Старого города</p></div>
+      <div class="card"><div class="em">💌</div><b>Открытки</b><p>Из Бакинского книжного центра</p></div>
+      <div class="card"><div class="em">🍯</div><b>Пахлава</b><p>И другие сладости</p></div>
+    </div>
+
+    <h3 style="margin:26px 0 4px">👋 Пара слов по-азербайджански</h3>
+    <div class="phr">
+      <div><b>Salam</b><i>салáм</i>Привет</div>
+      <div><b>Sağ ol</b><i>сағ ол (почти «сах ол»)</i>Спасибо</div>
+      <div><b>Çox dadlıdır</b><i>чох дадлыдыр</i>Очень вкусно</div>
+      <div><b>Nə qədərdir?</b><i>нэ гядярдир?</i>Сколько стоит?</div>
+      <div><b>Hesab, zəhmət olmasa</b><i>хесáб, зэхмэ́т олмасá</i>Счёт, пожалуйста</div>
+      <div><b>Gözəl şəhərdir!</b><i>гёзэ́ль шэхэрди́р</i>Красивый город!</div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="tg tg-link" href="https://t.me/bimbodata" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+    <span class="tg-tx">
+      <b>бимбочка из бигдаты</b>
+      <span>Сердечки и лайки ставим здесь 💛</span>
+    </span>
+    <span class="tg-badge">Подписаться</span>
+  </a>
+  <div class="credits">Карты: © Esri, OpenStreetMap · Фото: наши, Wikimedia Commons (агатовые горы — Ymblanter, CC BY-SA 4.0) и Flickr: долма — lesya761 (CC BY-SA 2.0), кофе — ~W~ (CC BY-NC-ND 2.0), пахлава — UNWTO (CC BY-NC-ND 2.0)</div>
+</footer>
+<a href="#top" class="totop" aria-label="Наверх">↑</a>
+
+<script>
+const PLACES = /*PLACES*/{"h1": {"address": "Aziz Aliyev st 4/6, у стен Старого города", "lat": 40.36753, "lon": 49.83796}, "h2": {"address": "Ismayil bey Gutgashinli st 119, Ясамал", "lat": 40.37605, "lon": 49.81998}, "h3": {"address": "Azadlig ave 1, напротив Park Bulvar", "lat": 40.37156, "lon": 49.84895}, "h4": {"address": "Mirza Ibrahimov st, р-н м. «28 Мая»", "lat": 40.37671, "lon": 49.83489}, "h5": {"address": "Jafar Jabbarli st 29, р-н м. «28 Мая»", "lat": 40.38191, "lon": 49.82933}, "s1": {"address": "Ичеришехер, со стороны пр. Нефтяников", "lat": 40.36615, "lon": 49.83727}, "s3": {"address": "Uzeyir Hajibeyov st 5", "lat": 40.3714, "lon": 49.84149}, "s4": {"address": "Heydar Aliyev ave 1", "lat": 40.39616, "lon": 49.86768}, "s5": {"address": "Бульвар Белого города, 8 Noyabr ave", "lat": 40.37314, "lon": 49.87569}, "s6": {"address": "Nobel ave 57/2, Белый город", "lat": 40.37995, "lon": 49.89378}, "s7": {"address": "Шоссе Баилов — Биби-Эйбат", "lat": 40.31989, "lon": 49.83089}, "s8": {"address": "Badamdar highway 40", "lat": 40.35737, "lon": 49.812}, "s9": {"address": "Zeynalabdin Taghiyev st 4", "lat": 40.36935, "lon": 49.84007}, "r1": {"address": "Nizami st 93, рядом с Оперой", "lat": 40.37437, "lon": 49.84496}, "r2": {"address": "Zarifa Aliyeva st 1/4", "lat": 40.36794, "lon": 49.83826}, "r3": {"address": "Отель The Merchant, Aziz Aliyev st 4/6", "lat": 40.36753, "lon": 49.83796}, "r4": {"address": "Rasul Rza st 41A / Nizami st 75", "lat": 40.37266, "lon": 49.83855}, "r5": {"address": "Zarifa Aliyeva st 2/4", "lat": 40.36801, "lon": 49.83877}, "r7": {"address": "Neftchilar ave 34a, бульвар, у м. «Сахил»", "lat": 40.36968, "lon": 49.84564}, "s10": {"address": "Neftchilar ave, Приморский бульвар", "lat": 40.3642, "lon": 49.8396}, "r10": {"address": "Farid Aliyev st 32, Ичеришехер", "lat": 0.0, "lon": 0.0, "url": "https://maps.app.goo.gl/zkXnEvhF6EX56VTK9"}, "r6": {"address": "Xan Şuşinski st 90A, Нариманов", "lat": 0.0, "lon": 0.0, "url": "https://www.google.com/maps/search/?api=1&query=Meat+Point+Xan+%C5%9Eu%C5%9Finski+90A+Bak%C4%B1"}, "r8": {"address": "Yusif Mammadaliyev st 6", "lat": 40.36987, "lon": 49.84021}, "a1": {"address": "Пос. Гобустан, ~60 км к юго-западу", "lat": 40.09773, "lon": 49.38291}, "a2": {"address": "Дашгиль, ~12 км южнее музея Гобустана", "lat": 39.99647, "lon": 49.4029}, "a3": {"address": "Хызы, ~100 км к северу от Баку", "lat": 40.87734, "lon": 49.1971}, "p1": {"address": "Nizami st 95", "lat": 40.37474, "lon": 49.84535}, "p2": {"address": "Samad Vurgun st 68", "lat": 40.3733, "lon": 49.84212}, "p3": {"address": "Uzeyir Hajibeyov st 5", "lat": 40.3714, "lon": 49.84149}, "p4": {"address": "", "lat": 40.3716, "lon": 49.8404}, "p5": {"address": "Yusif Mammadaliyev st 6", "lat": 40.36987, "lon": 49.84021}, "p6": {"address": "", "lat": 40.3687, "lon": 49.8397}, "p7": {"address": "Zarifa Aliyeva st 1/4", "lat": 40.36794, "lon": 49.83826}, "p8": {"address": "", "lat": 40.3656, "lon": 49.8379}, "q1": {"address": "", "lat": 40.36958, "lon": 49.83518}, "q2": {"address": "", "lat": 40.36876, "lon": 49.83629}, "q3": {"address": "", "lat": 40.36782, "lon": 49.83577}, "q4": {"address": "Kiçik Qala st 8", "lat": 40.36409, "lon": 49.83327}, "q5": {"address": "", "lat": 40.36427, "lon": 49.83285}, "q6": {"address": "", "lat": 40.36412, "lon": 49.83167}, "q7": {"address": "", "lat": 40.36596, "lon": 49.83165}, "q8": {"address": "", "lat": 40.36684, "lon": 49.83185}}/*END*/;
+const ROUTES = /*ROUTES*/{"r1": {"points": [{"n": 1, "name": "Театр оперы и балета", "kind": "", "lat": 40.37474, "lon": 49.84535}, {"n": 2, "name": "Дом Ландау", "kind": "", "lat": 40.3733, "lon": 49.84212}, {"n": 3, "name": "Книжный центр", "kind": "", "lat": 40.3714, "lon": 49.84149}, {"n": 4, "name": "Сад Хагани", "kind": "", "lat": 40.3716, "lon": 49.8404}, {"n": 5, "name": "United Coffee Beans", "kind": "cafe", "lat": 40.36987, "lon": 49.84021}, {"n": 6, "name": "Ул. Зарифы Алиевой", "kind": "", "lat": 40.3687, "lon": 49.8397}, {"n": 7, "name": "«Белые фонтаны» · Paris Bistro", "kind": "cafe", "lat": 40.36794, "lon": 49.83826}, {"n": 8, "name": "Девичья башня · вход в Старый город", "kind": "", "lat": 40.3656, "lon": 49.8379}], "path": [[40.374825, 49.845616], [40.374524, 49.845782], [40.373956, 49.844037], [40.373927, 49.84393], [40.373889, 49.843775], [40.373865, 49.843675], [40.373834, 49.843527], [40.37377, 49.843548], [40.373529, 49.842635], [40.373506, 49.842526], [40.373498, 49.842404], [40.373515, 49.842312], [40.373561, 49.842213], [40.373598, 49.842196], [40.373592, 49.842161], [40.373582, 49.842113], [40.373913, 49.841972], [40.3739, 49.841919], [40.373875, 49.841831], [40.373294, 49.842097], [40.372673, 49.842382], [40.372657, 49.842322], [40.372619, 49.842339], [40.372595, 49.842326], [40.372571, 49.842337], [40.372534, 49.842352], [40.371701, 49.84271], [40.371654, 49.84269], [40.371627, 49.842642], [40.371348, 49.841512], [40.371273, 49.841209], [40.371267, 49.84118], [40.371265, 49.841156], [40.371334, 49.841127], [40.371325, 49.841068], [40.371324, 49.841031], [40.371321, 49.841005], [40.371315, 49.840964], [40.371314, 49.840923], [40.371453, 49.840554], [40.371476, 49.840563], [40.371522, 49.840567], [40.371572, 49.840561], [40.371635, 49.840517], [40.371663, 49.84047], [40.371679, 49.84044], [40.371677, 49.840394], [40.371676, 49.840372], [40.371654, 49.840312], [40.371613, 49.840276], [40.371575, 49.840247], [40.371472, 49.840313], [40.371405, 49.840376], [40.371156, 49.840258], [40.371129, 49.840241], [40.371106, 49.840274], [40.371062, 49.840263], [40.371008, 49.840203], [40.370963, 49.840239], [40.370914, 49.840279], [40.370372, 49.840775], [40.370346, 49.840736], [40.370318, 49.840694], [40.369976, 49.840105], [40.36987, 49.84021], [40.36979, 49.840288], [40.369322, 49.840763], [40.369288, 49.840702], [40.369271, 49.840674], [40.369264, 49.840661], [40.369041, 49.840281], [40.369016, 49.840237], [40.368997, 49.840206], [40.368701, 49.839699], [40.368615, 49.839553], [40.368597, 49.839523], [40.368578, 49.839489], [40.36804, 49.838571], [40.368057, 49.838553], [40.367905, 49.838296], [40.367817, 49.838149], [40.367687, 49.838293], [40.367657, 49.838255], [40.367619, 49.838231], [40.367578, 49.838224], [40.367537, 49.838234], [40.3675, 49.83826], [40.367466, 49.838313], [40.367124, 49.838149], [40.367103, 49.838139], [40.367068, 49.838102], [40.36704, 49.838071], [40.36702, 49.838049], [40.366896, 49.838107], [40.366848, 49.838117], [40.366753, 49.838109], [40.366674, 49.838102], [40.366161, 49.837995], [40.366142, 49.83799], [40.365781, 49.837887], [40.365726, 49.837872], [40.365625, 49.837796], [40.365575, 49.83785]], "km": 1.8167}, "r2": {"points": [{"n": 1, "name": "Памятник Низами", "kind": "", "lat": 40.36958, "lon": 49.83518}, {"n": 2, "name": "Главные ворота", "kind": "", "lat": 40.36876, "lon": 49.83629}, {"n": 3, "name": "«Руссо туристо»", "kind": "", "lat": 40.36782, "lon": 49.83577}, {"n": 4, "name": "«Поскользнулся, упал…» · кафе «Чёрт побери»", "kind": "cafe", "lat": 40.36409, "lon": 49.83327}, {"n": 5, "name": "Сад Филармонии", "kind": "", "lat": 40.36427, "lon": 49.83285}, {"n": 6, "name": "Филармония", "kind": "", "lat": 40.36412, "lon": 49.83167}, {"n": 7, "name": "Метро «Ичеришехер»", "kind": "", "lat": 40.36596, "lon": 49.83165}, {"n": 8, "name": "Мэрия Баку", "kind": "", "lat": 40.36684, "lon": 49.83185}], "path": [[40.369557, 49.835088], [40.369472, 49.835125], [40.3695, 49.835238], [40.36938, 49.835292], [40.369613, 49.836225], [40.369529, 49.836262], [40.3695, 49.836151], [40.369476, 49.83606], [40.369459, 49.836069], [40.369443, 49.836076], [40.368956, 49.836276], [40.368927, 49.836292], [40.368907, 49.836309], [40.368877, 49.836349], [40.368867, 49.836356], [40.368859, 49.836359], [40.368845, 49.836359], [40.368828, 49.836359], [40.368815, 49.836359], [40.368812, 49.836246], [40.368783, 49.836242], [40.368754, 49.836249], [40.368754, 49.836249], [40.36872, 49.83625], [40.368697, 49.836253], [40.368671, 49.836258], [40.368639, 49.836274], [40.368607, 49.836294], [40.368558, 49.836292], [40.368532, 49.836073], [40.368529, 49.836012], [40.36853, 49.835887], [40.368535, 49.835843], [40.368547, 49.835811], [40.368568, 49.835784], [40.368532, 49.835768], [40.368169, 49.835703], [40.36813, 49.835695], [40.368085, 49.835696], [40.367977, 49.835712], [40.367818, 49.835761], [40.367618, 49.835824], [40.367546, 49.835832], [40.36747, 49.835835], [40.367136, 49.835753], [40.367103, 49.835745], [40.367082, 49.83575], [40.367136, 49.83549], [40.367008, 49.835455], [40.366957, 49.835451], [40.3668, 49.835468], [40.366667, 49.835132], [40.366571, 49.835197], [40.366463, 49.835244], [40.366314, 49.835197], [40.366223, 49.835152], [40.36622, 49.835176], [40.366211, 49.8352], [40.366107, 49.835326], [40.365746, 49.834805], [40.365565, 49.834958], [40.365564, 49.834918], [40.365355, 49.834456], [40.365333, 49.83443], [40.365119, 49.833937], [40.365072, 49.833977], [40.365059, 49.833967], [40.36503, 49.833898], [40.365013, 49.833827], [40.365015, 49.833654], [40.364938, 49.833654], [40.364795, 49.833693], [40.364785, 49.833686], [40.364714, 49.833488], [40.364717, 49.833467], [40.36473, 49.83344], [40.364721, 49.833277], [40.364654, 49.833283], [40.364593, 49.833311], [40.36455, 49.833343], [40.364399, 49.833454], [40.364304, 49.833529], [40.364275, 49.83349], [40.364202, 49.833553], [40.364003, 49.833342], [40.364051, 49.833239], [40.364088, 49.833159], [40.364148, 49.832985], [40.36419, 49.83287], [40.364227, 49.832807], [40.36419, 49.83287], [40.364148, 49.832985], [40.364088, 49.833159], [40.364003, 49.833342], [40.363956, 49.833429], [40.363898, 49.833531], [40.363832, 49.833676], [40.363826, 49.833708], [40.363831, 49.833737], [40.363862, 49.83379], [40.363913, 49.833843], [40.363828, 49.833963], [40.363743, 49.833805], [40.363742, 49.83379], [40.363735, 49.833706], [40.363781, 49.833593], [40.363636, 49.833506], [40.363679, 49.833381], [40.363601, 49.833334], [40.363506, 49.83345], [40.363437, 49.833479], [40.363164, 49.833294], [40.36357, 49.832228], [40.363649, 49.831986], [40.363828, 49.831489], [40.363921, 49.83123], [40.36395, 49.83121], [40.364158, 49.831205], [40.364648, 49.831215], [40.364661, 49.831389], [40.364781, 49.831312], [40.364843, 49.831326], [40.364949, 49.831269], [40.365748, 49.831208], [40.365717, 49.831405], [40.365923, 49.831441], [40.365911, 49.831549], [40.365911, 49.831549], [40.365923, 49.831441], [40.366201, 49.831345], [40.366251, 49.831328], [40.366462, 49.831249], [40.366481, 49.831255], [40.366522, 49.831249], [40.366437, 49.831795], [40.366407, 49.831957], [40.366381, 49.83201], [40.366588, 49.832151], [40.36663, 49.832152], [40.366657, 49.832132], [40.36669, 49.831907], [40.366721, 49.831887], [40.366761, 49.831887], [40.366829, 49.831908]], "km": 1.9964000000000002}}/*END*/;
+const TG = { url: 'https://t.me/bimbodata', name: 'бимбочка из бигдаты' };
+document.querySelectorAll('.tg-link').forEach(a => a.href = TG.url);
+
+/* photos: try img/<file>, keep placeholder if missing */
+document.querySelectorAll('.ph[data-img]:not(.has-img)').forEach(f => { if (f.querySelector('.lbl')) return;
+  const lbl = document.createElement('div'); lbl.className = 'lbl';
+  lbl.innerHTML = `<b>${f.dataset.label}</b>фото <code>img/${f.dataset.img}</code>`;
+  f.appendChild(lbl);
+  const im = new Image(); im.alt = f.dataset.label;
+  im.onload = () => { f.classList.add('has-img'); f.appendChild(im); };
+  im.src = 'img/' + f.dataset.img;
+});
+
+/* addresses */
+const gm = p => p.url || `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+document.querySelectorAll('[data-addr]').forEach(el => {
+  const p = PLACES[el.dataset.addr]; if (!p || el.children.length) return;
+  el.innerHTML = `<span>📍 ${p.address}</span><a href="${gm(p)}" target="_blank">на карте ↗</a>`;
+});
+
+/* walking minutes to Old City gates (straight line × 1.3, 80 m/min) */
+const GATE = [40.36876, 49.83629];
+function meters(a, b){ const R=6371000, r=Math.PI/180, dl=(b[0]-a[0])*r, dn=(b[1]-a[1])*r;
+  const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+document.querySelectorAll('[data-walk]').forEach(el => {
+  const p = PLACES[el.dataset.walk]; if (!p) return;
+  const min = Math.max(3, Math.round(meters([p.lat,p.lon], GATE) * 1.3 / 80 / 5) * 5);
+  const tile = el.closest('.hotel').querySelector('.hw'); if (tile.children.length) return;
+  tile.innerHTML = `<b>${min}</b><span>мин пешком до Старого города</span>`;
+  if (min <= 5) tile.classList.add('top');
+});
+
+/* maps */
+function base(id){
+  document.getElementById(id).innerHTML = '';
+  const m = L.map(id, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false });
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, className: 'tiles-muted' }).addTo(m);
+  L.control.zoom({ position: 'bottomright' }).addTo(m);
+  return m;
+}
+const icon = (cls, html) => L.divIcon({ className: '', html: `<div class="${cls}">${html}</div>`, iconSize: null, iconAnchor: [14, 14] });
+function drawRoute(id, r){
+  if (!window.L || !r || !r.points) return;
+  const map = base(id);
+  const line = r.path && r.path.length ? r.path : r.points.map(p => [p.lat, p.lon]);
+  L.polyline(line, { color: '#0B5563', weight: 9, opacity: .15 }).addTo(map);
+  L.polyline(line, { color: '#13838F', weight: 4, dashArray: '1 9', lineCap: 'round' }).addTo(map);
+  r.points.forEach((p, i) => {
+    const cls = p.kind === 'cafe' ? 'pin cafe' : (i === r.points.length - 1 ? 'pin end' : 'pin');
+    L.marker([p.lat, p.lon], { icon: icon(cls, p.n) }).addTo(map).bindTooltip(p.name, { direction: 'top', offset: [0, -14] });
+  });
+  map.fitBounds(L.latLngBounds(line), { padding: [26, 26] });
+  const wp = r.points.map(p => `${p.lat},${p.lon}`);
+  document.getElementById('g' + id.replace('map', 'maps')).href =
+    `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${wp[0]}&destination=${wp[wp.length-1]}&waypoints=${wp.slice(1,-1).join('|')}`;
+}
+function drawHotels(){
+  if (!window.L || !PLACES.h1) return;
+  const map = base('mapHotels'), pts = [];
+  [['h1','The Merchant'],['h2','Mercure'],['h3','Radisson'],['h4','Courtyard'],['h5','Park Way Inn']].forEach(([k, n]) => {
+    const p = PLACES[k]; pts.push([p.lat, p.lon]);
+    L.marker([p.lat, p.lon], { icon: icon('pin hotel', '🛏 ' + n) }).addTo(map);
+  });
+  L.circle([40.3665, 49.8350], { radius: 330, color: '#F4B23E', weight: 2, fillColor: '#F4B23E', fillOpacity: .18 }).addTo(map);
+  L.marker([40.3665, 49.8350], { icon: icon('pin oc', '🏰 Старый город') }).addTo(map);
+  pts.push([40.3640, 49.8335]);
+  map.fitBounds(L.latLngBounds(pts), { padding: [40, 40] });
+}
+drawHotels(); drawRoute('map1', ROUTES.r1); drawRoute('map2', ROUTES.r2);
+
+/* sticky nav highlight + to-top button */
+const links = [...document.querySelectorAll('nav.bar a')];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  const on = links.find(a => a.classList.contains('on')), c = document.querySelector('nav.bar .in');
+  if (on) c.scrollTo({ left: on.offsetLeft - c.clientWidth / 2 + on.clientWidth / 2, behavior: 'smooth' });
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+const tt = document.querySelector('.totop');
+addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 700), { passive: true });
+</script>
+</body>
+</html>
